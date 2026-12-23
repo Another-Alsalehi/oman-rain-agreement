@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة اتفاق المطر — عُمان</title>
+<meta name="description" content="خريطة تقارن توقعات المطر لأقرب 3 أيام من 5 نماذج طقس عالمية مجانية وتُظهر أين تتفق النماذج على المطر في عُمان.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌧️ خريطة اتفاق المطر</h1>
+  <p class="subtitle">أين تتفق نماذج الطقس على المطر في عُمان خلال أقرب 3 أيام؟</p>
+  <p class="meta" id="updated">جارٍ جلب البيانات…</p>
+</header>
+
+<main>
+  <section class="map-card">
+    <div class="toggle" role="tablist" aria-label="طريقة العرض">
+      <button id="btn-clouds" class="toggle-btn active" type="button">☁️ سحب</button>
+      <button id="btn-points" class="toggle-btn" type="button">◎ النقاط</button>
+    </div>
+    <div id="map" aria-label="خريطة عُمان"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">
+      طبقة «سحب» مستوفاة حسابيًا بين نقاط النماذج لتوضيح التوزيع، وليست صورة رادار لحظية.
+      اللون يجمع كمية المطر الوسيطة وعدد النماذج المتفقة، فلا يظهر الأحمر القوي إلا إذا اجتمعا.
+      اضغط أي مكان في الخريطة لعرض توقع كل نموذج لوحده.
+    </p>
+    <p class="error" id="error" hidden></p>
+  </section>
+
+  <aside class="side">
+    <section class="panel" id="details" hidden>
+      <button class="close" id="details-close" type="button" aria-label="إغلاق">✕</button>
+      <h2 id="details-title"></h2>
+      <p id="details-summary"></p>
+      <table>
+        <thead><tr><th>النموذج</th><th>المجموع</th><th id="details-days-head" colspan="3">لكل يوم (مم)</th></tr></thead>
+        <tbody id="details-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>أكثر الأماكن اتفاقًا على المطر</h2>
+      <ol id="ranking" class="ranking"></ol>
+      <button id="refresh" type="button">↻ تحديث البيانات</button>
+    </section>
+
+    <section class="panel method">
+      <h2>كيف تُقرأ الخريطة؟</h2>
+      <ul>
+        <li>لكل نقطة نجمع مجموع مطر أقرب 3 أيام من 5 نماذج عالمية مستقلة.</li>
+        <li><strong>الاتفاق</strong> = كم نموذجًا يتوقع 1 مم أو أكثر خلال الفترة.</li>
+        <li>في عرض النقاط: اللون للاتفاق والحجم لوسيط الكمية.</li>
+        <li>في عرض السحب: القيمة = الوسيط × (الاتفاق ÷ 5)، ثم تُنعَّم بين النقاط.</li>
+      </ul>
+      <p>البيانات من <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (مجانية، بدون مفتاح)، والخريطة الأساسية من OpenStreetMap وCARTO.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p>مشروع مفتوح المصدر — التوقعات تقريبية ولا تُغني عن تنبيهات الأرصاد العُمانية الرسمية.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

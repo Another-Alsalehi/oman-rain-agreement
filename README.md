@@ -28,7 +28,7 @@ No build step and no API keys. Open `index.html` directly, or serve the folder w
 ## المصادر / Data sources
 
 - بيانات الطقس: [Open-Meteo](https://open-meteo.com/) — مجانية للاستخدام غير التجاري وبدون مفتاح، مع ذكر المصدر. النماذج: `ecmwf_ifs025`، `icon_seamless`، `gfs_seamless`، `meteofrance_seamless`، `ukmo_seamless`.
-- الخريطة الأساسية: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors © [CARTO](https://carto.com/attributions).
+- الخريطة الأساسية: Esri Dark Gray Canvas — Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors.
 - مكتبة الخريطة: [Leaflet](https://leafletjs.com/).
 
 ## حدود الدقة / Limitations

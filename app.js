@@ -146,11 +146,18 @@ async function fetchRain(points) {
 /* ---------- Map ---------- */
 
 const map = L.map("map").setView([21.5, 57.0], 6);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: "abcd",
-  maxZoom: 12,
-}).addTo(map);
+// Esri Dark Gray Canvas: free, no API key (CARTO basemaps now require one).
+// Base and labels are separate layers; Esri tile path is {z}/{y}/{x}.
+const ESRI_ATTRIBUTION =
+  "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS User Community";
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  { attribution: ESRI_ATTRIBUTION, maxZoom: 12 }
+).addTo(map);
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 12 }
+).addTo(map);
 
 const pointsLayer = L.layerGroup();
 let cloudCanvas = null;

@@ -1,7 +1,7 @@
 "use strict";
 
 /* خريطة اتفاق المطر — عُمان
-   Compares 3-day rain totals from 5 free global weather models (Open-Meteo,
+   Compares 3-day rain totals from 8 free global weather models (Open-Meteo,
    no API key) on a grid over Oman and shows where the models agree on rain. */
 
 const MODELS = [
@@ -10,6 +10,9 @@ const MODELS = [
   { id: "gfs_seamless", name: "GFS الأمريكي" },
   { id: "meteofrance_seamless", name: "ARPEGE الفرنسي" },
   { id: "ukmo_seamless", name: "UKMO البريطاني" },
+  { id: "jma_seamless", name: "JMA الياباني" },
+  { id: "gem_seamless", name: "GEM الكندي" },
+  { id: "cma_grapes_global", name: "CMA الصيني" },
 ];
 const RAIN_THRESHOLD_MM = 1; // a model "expects rain" at >= 1 mm over 3 days
 
@@ -55,7 +58,7 @@ const SCALE = [
   { min: 0.5, color: "#41b6c4", label: "0.5 مم" },
   { min: 0.1, color: "#225ea8", label: "0.1 مم" },
 ];
-const AGREEMENT_COLORS = ["#5b6b82", "#225ea8", "#41b6c4", "#41ab5d", "#fecc5c", "#e31a1c"];
+const AGREEMENT_COLORS = ["#5b6b82", "#225ea8", "#2c7fb8", "#41b6c4", "#41ab5d", "#a6d854", "#fecc5c", "#fd8d3c", "#e31a1c"];
 
 function pointInPolygon(lon, lat, polygon) {
   let inside = false;
@@ -236,7 +239,7 @@ function renderPoints() {
       radius: 5 + Math.min(11, p.median * 1.4),
       color: "#0b1220",
       weight: 1,
-      fillColor: AGREEMENT_COLORS[Math.min(p.agreement, 5)],
+      fillColor: AGREEMENT_COLORS[Math.min(p.agreement, MODELS.length)],
       fillOpacity: 0.9,
     });
     marker.on("click", () => selectPoint(p, true));
@@ -300,7 +303,7 @@ function renderLegend() {
     legend.innerHTML =
       "<span>نماذج متفقة على المطر:</span>" +
       AGREEMENT_COLORS.map(
-        (c, i) => `<span><span class="swatch" style="background:${c}"></span>${i} من 5</span>`
+        (c, i) => `<span><span class="swatch" style="background:${c}"></span>${i} من ${MODELS.length}</span>`
       ).join("");
   }
 }
